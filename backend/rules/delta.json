@@ -1,0 +1,46 @@
+{
+  "coverage": {
+    "D1110": 100,
+    "D0120": 100,
+    "D2740": 50,
+    "D4341": 80,
+    "D4342": 80,
+    "D4910": 80
+  },
+
+  "frequency": {
+    "D1110": "2 per year",
+    "D0120": "1 per 6 months",
+    "D4341": "1 per quadrant per 24 months",
+    "D4342": "1 per quadrant per 24 months",
+    "D4910": "1 per 3 months"
+  },
+
+  "age_limits": {
+    "D1120": { "max_age": 14 },
+    "D1351": { "max_age": 18 }
+  },
+
+  "waiting_periods": {
+    "D2740": 6,
+    "D2950": 12,
+    "D4341": 6
+  },
+
+  "downgrades": {
+    "D2740": "D2750",
+    "D2950": "D2940",
+    "D4341": "D4910"
+  },
+
+  "alternate_benefits": {
+    "D4341": "D4910",
+    "D4342": "D4910"
+  },
+
+  "medical_necessity": {
+    "D4341": "Requires 4+ mm pockets with bleeding",
+    "D4342": "Requires localized 4+ mm pockets",
+    "D4910": "Requires history of SRP"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "coverage": {
+    "D1110": 100,
+    "D0120": 100,
+    "D2740": 60,
+    "D2750": 60,
+    "D4341": 85,
+    "D4342": 85,
+    "D4910": 85,
+    "D1351": 100,
+    "D0210": 80
+  },
+
+  "frequency": {
+    "D1110": "2 per year",
+    "D0120": "1 per 6 months",
+    "D0210": "1 per 36 months",
+    "D1351": "1 per tooth per lifetime",
+    "D4341": "1 per quadrant per 24 months",
+    "D4342": "1 per quadrant per 24 months",
+    "D4910": "1 per 3 months"
+  },
+
+  "age_limits": {
+    "D1120": { "max_age": 14 },
+    "D1351": { "max_age": 18 },
+    "D0150": { "max_age": 12 }
+  },
+
+  "waiting_periods": {
+    "D2740": 12,
+    "D2750": 12,
+    "D4341": 6,
+    "D4342": 6,
+    "D4910": 3
+  },
+
+  "downgrades": {
+    "D2740": "D2750",
+    "D2750": "D2740",
+    "D2950": "D2940",
+    "D4341": "D4910",
+    "D4342": "D4910"
+  },
+
+  "alternate_benefits": {
+    "D4341": "D4910",
+    "D4342": "D4910",
+    "D2750": "D2740",
+    "D0210": "D0220"
+  },
+
+  "medical_necessity": {
+    "D4341": "Requires 4+ mm pockets with bleeding and radiographic bone loss",
+    "D4342": "Requires localized 4+ mm pockets with inflammation",
+    "D4910": "Requires documented history of SRP",
+    "D0210": "Requires full-mouth radiographic justification"
+  },
+
+  "denials": {
+    "D0220": "PA X-rays not covered unless tied to endodontic diagnosis",
+    "D2950": "Core buildup denied unless tooth has insufficient structure",
+    "D4341": "Denied if no charting showing 4+ mm pockets",
+    "D4342": "Denied if localized pockets not documented",
+    "D0210": "Denied if FMX taken within 36 months"
+  }
+}

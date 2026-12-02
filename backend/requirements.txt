@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+sqlalchemy
+psycopg2-binary
+passlib[bcrypt]
+python-jose
+redis
+requests
+pytesseract
+pillow
+pdf2image
+asyncpg

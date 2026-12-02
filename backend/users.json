@@ -1,0 +1,12 @@
+{
+  "admin": {
+    "username": "admin",
+    "hashed_password": "$2b$12$examplehashhere1234567890ABCDE",
+    "role": "ADMIN"
+  },
+  "viewer": {
+    "username": "viewer",
+    "hashed_password": "$2b$12$examplehashhere0987654321ZYXWV",
+    "role": "VIEWER"
+  }
+}

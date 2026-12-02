@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+python-dotenv
+python-multipart
+requests
+stripe
+pydantic
+streamlit
+pdf2image
+pytesseract
+pillow
+passlib[bcrypt]
+python-jose
+email-validator
+gunicorn
