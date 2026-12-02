@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 import webbrowser
 
-from frontend.config import API_URL
+from config import API_URL
 
 st.set_page_config(
     page_title="Billing",

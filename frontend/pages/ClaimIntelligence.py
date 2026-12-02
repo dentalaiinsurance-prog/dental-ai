@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 from datetime import datetime
 
-from frontend.utils.subscription_guard import (
+from utils.subscription_guard import (
     require_active_subscription
 )
 

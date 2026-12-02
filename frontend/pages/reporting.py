@@ -3,11 +3,11 @@ import requests
 import pandas as pd
 import base64
 
-from frontend.utils.subscription_guard import (
+from utils.subscription_guard import (
     require_active_subscription
 )
 
-from frontend.config import API_URL
+from config import API_URL
 
 REPORT_API = f"{API_URL}/reports"
 PDF_API = f"{API_URL}/pdf"

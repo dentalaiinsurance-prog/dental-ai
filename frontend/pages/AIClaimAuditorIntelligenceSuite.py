@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 
-from frontend.utils.subscription_guard import (
+from utils.subscription_guard import (
     require_active_subscription
 )
 AUDIT_API = "http://localhost:8000/ai-auditor"

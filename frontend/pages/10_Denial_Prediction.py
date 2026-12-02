@@ -1,7 +1,7 @@
 import streamlit as st
 from api import api_post
 
-from frontend.utils.subscription_guard import (
+from utils.subscription_guard import (
     require_active_subscription
 )
 

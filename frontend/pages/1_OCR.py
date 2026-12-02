@@ -9,11 +9,11 @@ if str(ROOT_DIR) not in sys.path:
 import streamlit as st
 import requests
 
-from frontend.utils.subscription_guard import (
+from utils.subscription_guard import (
     require_active_subscription
 )
 
-from frontend.config import API_URL
+from config import API_URL
 
 BASE_URL = API_URL
 
