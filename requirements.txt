@@ -16,3 +16,4 @@ python-jose
 email-validator
 gunicorn
 reportlab
+opencv-python-headless
