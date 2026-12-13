@@ -6,6 +6,7 @@ from backend.db.database import Base, engine
 from backend.db.subscription_model import Subscription
 from backend.db.claim_document_model import ClaimDocument
 from backend.db.audit_log_model import AuditLog
+from backend.db.practice_model import Practice
 
 # Core Routers
 from backend.routes.auth_api import router as auth_router
