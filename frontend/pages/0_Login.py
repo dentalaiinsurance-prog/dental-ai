@@ -9,6 +9,8 @@ if str(ROOT_DIR) not in sys.path:
 import streamlit as st
 import requests
 
+from config import API_URL
+
 
 st.set_page_config(
     page_title="Login",
@@ -26,35 +28,59 @@ password = st.text_input(
 
 if st.button("Login"):
 
-    try:
+    if not username or not password:
+        st.warning("Please enter your username and password.")
 
-        response = requests.post(
-            "http://localhost:8000/auth/login",
-            params={
-                "username": username,
-                "password": password
-            }
-        )
+    else:
+        try:
+            response = requests.post(
+                f"{API_URL.rstrip('/')}/auth/login",
+                params={
+                    "username": username,
+                    "password": password
+                },
+                timeout=30
+            )
 
-        if response.status_code != 200:
-            st.error(response.text)
-            st.stop()
+            if response.status_code != 200:
+                st.error(
+                    f"Login failed: {response.status_code} - {response.text}"
+                )
 
-        result = response.json()
+            else:
+                result = response.json()
 
-        st.session_state["logged_in"] = True
-        st.session_state["username"] = username
-        st.session_state["user_id"] = result.get("user_id")
-        st.session_state["role"] = result.get("role")
-        st.session_state["clinic_id"] = result.get("clinic_id")
+                st.session_state["logged_in"] = True
+                st.session_state["username"] = username
+                st.session_state["user_id"] = result.get("user_id")
+                st.session_state["role"] = result.get("role")
+                st.session_state["clinic_id"] = result.get("clinic_id")
 
-        st.success(
-            f"Logged in as {username}"
-        )
+                if "access_token" in result:
+                    st.session_state["access_token"] = result["access_token"]
 
-        st.rerun()
+                st.success(
+                    f"Logged in as {username}"
+                )
 
-    except Exception as e:
-        st.error(
-            f"Login failed: {e}"
-        )
+                st.rerun()
+
+        except requests.exceptions.Timeout:
+            st.error(
+                "Login request timed out. Please try again."
+            )
+
+        except requests.exceptions.ConnectionError:
+            st.error(
+                "Cannot connect to the Dental AI backend."
+            )
+
+        except requests.exceptions.RequestException as e:
+            st.error(
+                f"Login request failed: {e}"
+            )
+
+        except ValueError:
+            st.error(
+                "The server returned an invalid response."
+            )
