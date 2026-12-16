@@ -1,9 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from passlib.context import CryptContext
 
 from backend.db.database import SessionLocal
-from backend.models import User
+from backend.models.user import User
+
 
 pwd_context = CryptContext(
     schemes=["bcrypt"],
@@ -44,6 +46,14 @@ def register(
     password: str,
     db: Session = Depends(get_db)
 ):
+    username = username.strip()
+
+    if not username or not password:
+        raise HTTPException(
+            status_code=400,
+            detail="Username and password are required"
+        )
+
     existing = (
         db.query(User)
         .filter(User.username == username)
@@ -58,13 +68,20 @@ def register(
 
     user = User(
         username=username,
-        password=None,
         password_hash=hash_password(password)
     )
 
-    db.add(user)
-    db.commit()
-    db.refresh(user)
+    try:
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Unable to register user"
+        )
 
     return {
         "message": "User registered",
@@ -84,16 +101,10 @@ def login(
         .first()
     )
 
-    if not user:
-        raise HTTPException(
-            status_code=404,
-            detail="User not found"
-        )
-
-    if not user.password_hash:
+    if not user or not user.password_hash:
         raise HTTPException(
             status_code=401,
-            detail="Password hash missing"
+            detail="Invalid username or password"
         )
 
     if not verify_password(
@@ -102,7 +113,7 @@ def login(
     ):
         raise HTTPException(
             status_code=401,
-            detail="Invalid password"
+            detail="Invalid username or password"
         )
 
     return {
