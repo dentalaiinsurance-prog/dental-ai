@@ -5,7 +5,7 @@ load_dotenv()
 
 API_URL = os.getenv(
     "API_URL",
-    "https://dental-ai-backend-ll82.onrender.com"
+    "https://dental-ai-backend-l182.onrender.com"
 )
 
 FRONTEND_URL = os.getenv(
